@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>Leitor de Cartela de Bingo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- CSS gerado a partir do main.scss -->
+    <link rel="stylesheet" href="/public/templates/index/index.css" />
+</head>
+
+<body>
+    <div class="app">
+        <header class="app__header">
+            <h1 class="app__title">Leitor de Cartela de Bingo</h1>
+            <p class="app__subtitle">
+                Envie uma foto da cartela ou tire uma foto agora com a câmera.
+            </p>
+        </header>
+
+        <main class="app__main">
+            <!-- Card de upload -->
+            <section class="upload">
+                <form id="upload-form" class="upload__form" enctype="multipart/form-data">
+                    <!-- Dropzone / clique -->
+                    <label id="dropzone" class="upload__dropzone">
+                        <input
+                            id="file-input"
+                            type="file"
+                            name="image"
+                            accept="image/*"
+                            hidden
+                        />
+                        <div class="upload__icon" aria-hidden="true">📷</div>
+                        <p class="upload__title">Arraste a imagem aqui</p>
+                        <p class="upload__hint">ou toque para escolher / tirar foto</p>
+                        <p class="upload__info">
+                            Formatos: JPG, PNG, HEIC • Máx. 10&nbsp;MB
+                        </p>
+                    </label>
+
+                    <!-- Ações -->
+                    <div class="upload__actions">
+                        <button type="button" id="btn-camera" class="btn btn--secondary">
+                            Usar câmera
+                        </button>
+                        <button type="button" id="btn-file" class="btn">
+                            Escolher arquivo
+                        </button>
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="upload__preview" id="preview-container" hidden>
+                        <p class="upload__preview-label">Pré-visualização</p>
+                        <img id="preview-image" alt="Pré-visualização da cartela" />
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" id="btn-submit" class="btn btn--primary" disabled>
+                        Ler cartela
+                    </button>
+
+                    <p class="upload__status" id="status"></p>
+                </form>
+            </section>
+
+            <!-- Resultado -->
+            <section class="result" aria-live="polite">
+                <h2 class="result__title">Resultado</h2>
+                <div class="result__body">
+                    <pre id="result" class="result__pre">
+Nenhuma cartela processada ainda.</pre>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app__footer">
+            <p>Processamento local via Node + Python + OCR · Acesso em rede local (LAN)</p>
+        </footer>
+    </div>
+
+    <script src="/public/templates/index/index.js" defer></script>
+</body>
+</html>
